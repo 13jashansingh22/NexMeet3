@@ -1,0 +1,110 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid || root.child('users').child(auth.uid).exists()",
+        ".write": "$uid === auth.uid",
+        ".validate": "newData.hasChildren(['email', 'name', 'createdAt'])",
+        "email": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$/)"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "aiStatuses": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid === auth.uid",
+        "$statusId": {
+          ".validate": "newData.hasChildren(['text', 'prompt', 'createdAt'])",
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+          },
+          "prompt": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "likes": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "views": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          }
+        }
+      }
+    },
+    "tips": {
+      "$tipId": {
+        ".read": "root.child('tips').child($tipId).child('creator').val() === auth.uid || root.child('tips').child($tipId).child('tipper').val() === auth.email",
+        ".write": "newData.child('tipper').val() === auth.email && root.child('users').child(auth.uid).exists()",
+        ".validate": "newData.hasChildren(['tipper', 'creator', 'amount', 'timestamp', 'transactionId'])",
+        "tipper": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$/)"
+        },
+        "creator": {
+          ".validate": "newData.isString()"
+        },
+        "amount": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 100000"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber()"
+        },
+        "transactionId": {
+          ".validate": "newData.isString()"
+        }
+      }
+    },
+    "earnings": {
+      "$uid": {
+        ".read": "$uid === auth.uid || root.child('users').child(auth.uid).exists()",
+        ".write": false,
+        ".validate": "newData.hasChildren(['totalEarnings', 'pendingEarnings', 'withdrawnEarnings'])",
+        "totalEarnings": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "pendingEarnings": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "withdrawnEarnings": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        }
+      }
+    },
+    "earning_breakdown": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": false,
+        ".validate": "newData.hasChildren(['fromLikes', 'fromViews', 'fromTips'])",
+        "fromLikes": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "fromViews": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "fromTips": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        }
+      }
+    },
+    "like_history": {
+      "$uid": {
+        "$statusId": {
+          ".read": "$uid === auth.uid || root.child('like_history').child(auth.uid).child($statusId).exists()",
+          ".write": "$uid === auth.uid",
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$/)"
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}
+

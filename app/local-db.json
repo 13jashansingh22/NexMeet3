@@ -1,0 +1,10 @@
+{
+  "users": [],
+  "posts": [],
+  "stories": [],
+  "meta": {
+    "createdAt": "2026-03-23T00:00:00.000Z",
+    "note": "Local fallback DB for NexMeet when MongoDB is unavailable"
+  }
+}
+

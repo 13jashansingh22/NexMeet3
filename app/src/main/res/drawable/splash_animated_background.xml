@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Animated gradient for Android 12+ (optional layer) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="45"
+                android:startColor="#FF6C63FF"
+                android:centerColor="#FF1A2545"
+                android:endColor="#FF0F172A" />
+        </shape>
+    </item>
+
+    <!-- Centered App Icon with animation support -->
+    <item
+        android:gravity="center"
+        android:top="60dp"
+        android:bottom="200dp">
+        <bitmap
+            android:src="@drawable/ic_launcher_foreground"
+            android:gravity="center" />
+    </item>
+</layer-list>
+
