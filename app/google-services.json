@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "474385170881",
+    "project_id": "nexmeet-b53bd",
+    "storage_bucket": "nexmeet-b53bd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:474385170881:android:fddacd1f71257e84802f40",
+        "android_client_info": {
+          "package_name": "com.Jashanpreet.NexMeet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD92wuR3zFr2bT5h33-XkNe2R6tnPmETtc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:474385170881:android:31c7656c809d734e802f40",
+        "android_client_info": {
+          "package_name": "com.jashanpreet.nexmeet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD92wuR3zFr2bT5h33-XkNe2R6tnPmETtc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
