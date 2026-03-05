@@ -1,117 +1,164 @@
 package com.jashanpreet.nexmeet
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.core.view.WindowCompat
 import com.google.firebase.auth.FirebaseAuth
+import com.jashanpreet.nexmeet.mood.MoodFeedScreen
+import com.jashanpreet.nexmeet.networking.SuggestedConnectionsScreen
+import com.jashanpreet.nexmeet.security.SecurityDashboardScreen
+import com.jashanpreet.nexmeet.voice.VoiceScanScreen
 
 class MainActivity : ComponentActivity() {
-
-    private lateinit var auth: FirebaseAuth
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        auth = FirebaseAuth.getInstance()
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            WindowCompat.setDecorFitsSystemWindows(window, false)
+        }
 
         setContent {
-            NexMeetApp(auth)
-        }
-    }
-}
-
-@Composable
-fun NexMeetApp(auth: FirebaseAuth) {
-    var isLoggedIn by remember { mutableStateOf(auth.currentUser != null) }
-
-    if (isLoggedIn) {
-        HomeScreen()
-    } else {
-        LoginScreen(auth) {
-            isLoggedIn = true
-        }
-    }
-}
-
-@Composable
-fun LoginScreen(auth: FirebaseAuth, onLoginSuccess: () -> Unit) {
-
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-        Text("NexMeet", style = MaterialTheme.typography.headlineLarge)
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
-            label = { Text("Email") },
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = { Text("Password") },
-            visualTransformation = PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(
-            onClick = {
-                if (email.isNotEmpty() && password.isNotEmpty()) {
-                    auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener { task ->
-                            if (task.isSuccessful) {
-                                onLoginSuccess()
-                            }
-                        }
+            NexMeetTheme {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .systemBarsPadding(),
+                    color = Color.White
+                ) {
+                    NexMeetApp()
                 }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Login")
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        TextButton(onClick = {
-            if (email.isNotEmpty() && password.isNotEmpty()) {
-                auth.createUserWithEmailAndPassword(email, password)
             }
-        }) {
-            Text("Create Account")
         }
     }
 }
 
 @Composable
-fun HomeScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("Welcome to NexMeet 🎉")
+fun NexMeetApp() {
+    var currentScreen by remember { mutableStateOf<Screen>(Screen.Login) }
+    val auth = FirebaseAuth.getInstance()
+
+    when (val screen = currentScreen) {
+        is Screen.Login -> {
+            LoginScreen(
+                auth = auth,
+                onLoginSuccess = {
+                    currentScreen = Screen.Home
+                }
+            )
+        }
+        is Screen.Home -> {
+            HomeScreen(
+                auth = auth,
+                onLogout = {
+                    auth.signOut()
+                    currentScreen = Screen.Login
+                },
+                onProfileClick = {
+                    currentScreen = Screen.Profile
+                },
+                onSettingsClick = {
+                    currentScreen = Screen.Settings
+                },
+                onDiscoveryClick = {
+                    currentScreen = Screen.Discovery
+                }
+            )
+        }
+        is Screen.Profile -> {
+            ProfileScreen(
+                auth = auth,
+                onBackClick = {
+                    currentScreen = Screen.Home
+                },
+                onEditProfileClick = {
+                    currentScreen = Screen.EditProfile
+                }
+            )
+        }
+        is Screen.Settings -> {
+            SettingsScreen(
+                onBackClick = {
+                    currentScreen = Screen.Home
+                }
+            )
+        }
+        is Screen.EditProfile -> {
+            EditProfileScreen(
+                onBack = {
+                    currentScreen = Screen.Profile
+                }
+            )
+        }
+        is Screen.Discovery -> {
+            DiscoveryScreen(
+                onBack = {
+                    currentScreen = Screen.Home
+                },
+                onReelsClick = {
+                    currentScreen = Screen.Reels
+                }
+            )
+        }
+        is Screen.Reels -> {
+            ReelsScreen(
+                onBack = {
+                    currentScreen = Screen.Discovery
+                }
+            )
+        }
+        
+        // Advanced AI Screen Navigations
+        is Screen.VoiceScan -> {
+            VoiceScanScreen(
+                onProfileCreated = { _ ->
+                    currentScreen = Screen.Home
+                },
+                onBack = {
+                    currentScreen = Screen.Home
+                }
+            )
+        }
+        is Screen.MoodFeed -> {
+            MoodFeedScreen(
+                onBack = {
+                    currentScreen = Screen.Home
+                }
+            )
+        }
+        is Screen.SecurityDashboard -> {
+            SecurityDashboardScreen(
+                onBack = {
+                    currentScreen = Screen.Home
+                }
+            )
+        }
+        is Screen.SuggestedConnections -> {
+            SuggestedConnectionsScreen(
+                onConnect = { _ ->
+                    // Logic for connecting
+                },
+                onBack = {
+                    currentScreen = Screen.Home
+                }
+            )
+        }
+        else -> {
+            // Handle other screens or default
+        }
     }
+}
+
+@Composable
+fun NexMeetTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        content = content
+    )
 }
