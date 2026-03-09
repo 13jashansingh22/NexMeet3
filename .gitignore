@@ -1,15 +1,38 @@
+# Android/IDE
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.idea/
+.vscode/
+
+# Gradle/build output
+.gradle/
+build/
+**/build/
+.cxx/
+.externalNativeBuild/
+out/
+
+# Local machine config
 local.properties
+
+# Firebase/secrets
+google-services.json
+**/google-services.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+.env
+.env.*
+
+# Caches and logs
+.gradle-local/
+**/.gradle-local/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
