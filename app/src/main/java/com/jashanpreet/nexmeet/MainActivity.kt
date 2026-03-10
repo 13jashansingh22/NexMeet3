@@ -40,12 +40,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE", "UNUSED_VALUE")
 @Composable
 fun NexMeetApp() {
     var currentScreen by remember { mutableStateOf<Screen>(Screen.Login) }
     val auth = FirebaseAuth.getInstance()
 
-    when (val screen = currentScreen) {
+    when (currentScreen) {
         is Screen.Login -> {
             LoginScreen(
                 auth = auth,
