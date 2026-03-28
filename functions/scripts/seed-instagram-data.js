@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 
-const admin = require('firebase-admin');
+let admin = null;
 
 const ACCOUNT_COUNT = 50;
 const POST_COUNT = 60;
@@ -104,6 +104,10 @@ function buildSeedData() {
 }
 
 async function initAdmin() {
+  if (!admin) {
+    // Lazy import allows dry-run execution without firebase-admin installation.
+    admin = require('firebase-admin');
+  }
   if (admin.apps.length > 0) return;
 
   const projectId = process.env.FIREBASE_PROJECT_ID || process.env.GCLOUD_PROJECT || 'nexmeet-b53bd';
@@ -245,4 +249,5 @@ seed().catch((error) => {
   console.error('Seed failed:', error.message);
   process.exitCode = 1;
 });
+
 

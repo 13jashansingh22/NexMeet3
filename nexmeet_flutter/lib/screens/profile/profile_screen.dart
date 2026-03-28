@@ -175,85 +175,95 @@ class _ProfileBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CircleAvatar(
-              radius: 44,
-              backgroundImage: profile.photoUrl.isNotEmpty ? NetworkImage(profile.photoUrl) : null,
-              child: profile.photoUrl.isEmpty ? const Icon(Icons.person, size: 44) : null,
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+        // Profile info card
+        Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 44,
+                  backgroundImage: profile.photoUrl.isNotEmpty ? NetworkImage(profile.photoUrl) : null,
+                  child: profile.photoUrl.isEmpty ? const Icon(Icons.person, size: 44) : null,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(
-                        child: Text(
-                          profile.username,
-                          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              profile.username,
+                              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (profile.isVerified) ...[
+                            const SizedBox(width: 6),
+                            const Icon(Icons.verified, color: Colors.blue),
+                          ],
+                        ],
                       ),
-                      if (profile.isVerified) ...[
-                        const SizedBox(width: 6),
-                        const Icon(Icons.verified, color: Colors.blue),
+                      const SizedBox(height: 4),
+                      Text(profile.displayName, style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: 4),
+                      Text(
+                        profile.isProfessional ? 'Professional (${profile.category})' : 'Personal account',
+                        style: theme.textTheme.labelMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          _StatTile(label: 'Followers', value: NumberFormat.compact().format(profile.followersCount)),
+                          const SizedBox(width: 16),
+                          _StatTile(label: 'Following', value: NumberFormat.compact().format(profile.followingCount)),
+                          const SizedBox(width: 16),
+                          _StatTile(label: 'Posts', value: NumberFormat.compact().format(posts.length)),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      if (profile.bio.isNotEmpty) Text(profile.bio, style: theme.textTheme.bodyMedium),
+                      if (profile.website.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Text(profile.website, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary)),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(profile.displayName, style: theme.textTheme.bodyMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    profile.isProfessional ? 'Professional (${profile.category})' : 'Personal account',
-                    style: theme.textTheme.labelMedium,
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      _StatTile(label: 'Followers', value: NumberFormat.compact().format(profile.followersCount)),
-                      const SizedBox(width: 16),
-                      _StatTile(label: 'Following', value: NumberFormat.compact().format(profile.followingCount)),
-                      const SizedBox(width: 16),
-                      _StatTile(label: 'Posts', value: NumberFormat.compact().format(posts.length)),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  if (profile.bio.isNotEmpty) Text(profile.bio, style: theme.textTheme.bodyMedium),
-                  if (profile.website.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Text(profile.website, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary)),
-                  ],
-                ],
-              ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.more_vert),
+                  onPressed: () {
+                    // Open profile options/settings screen
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const ProfileOptionsScreen()),
+                    );
+                  },
+                  tooltip: 'Profile Options',
+                ),
+              ],
             ),
-            IconButton(
-              icon: const Icon(Icons.more_vert),
-              onPressed: () {
-                // Show more options (block, report, etc.)
-                showModalBottomSheet(
-                  context: context,
-                  builder: (context) => ListView(
-                    shrinkWrap: true,
-                    children: [
-                      ListTile(leading: const Icon(Icons.person_add), title: const Text('Follow/Unfollow'), onTap: () {}),
-                      ListTile(leading: const Icon(Icons.block), title: const Text('Block'), onTap: () {}),
-                      ListTile(leading: const Icon(Icons.report), title: const Text('Report'), onTap: () {}),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ],
+          ),
         ),
         const SizedBox(height: 20),
-        ElevatedButton.icon(
-          onPressed: () => GoRouter.of(context).push('/edit-profile'),
-          icon: const Icon(Icons.edit),
-          label: const Text('Edit Profile'),
-          style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(40)),
+        // Action buttons (edit profile, follow, message, etc.)
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: () => GoRouter.of(context).push('/edit-profile'),
+                icon: const Icon(Icons.edit),
+                label: const Text('Edit Profile'),
+                style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(40)),
+              ),
+            ),
+            // Add more action buttons here if needed (e.g., follow, message)
+          ],
         ),
         const SizedBox(height: 20),
         // Instagram-style tabs
@@ -265,9 +275,54 @@ class _ProfileBody extends StatelessWidget {
             Tab(icon: Icon(Icons.bookmark_border), text: 'Saved'),
           ],
           tabViews: [
-            ProfilePostGrid(posts: posts, onPostTap: (post) {}),
-            ProfileReelGrid(reels: reels, onReelTap: (reel) {}),
-            ProfileSavedGrid(savedPosts: saved, onSavedTap: (post) {}),
+            // Posts grid with empty state
+            posts.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.photo_library_outlined, size: 60, color: Colors.grey[400]),
+                          const SizedBox(height: 12),
+                          Text('No posts yet', style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
+                        ],
+                      ),
+                    ),
+                  )
+                : ProfilePostGrid(posts: posts, onPostTap: (post) {}),
+            // Reels grid with empty state
+            reels.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.video_collection_outlined, size: 60, color: Colors.grey[400]),
+                          const SizedBox(height: 12),
+                          Text('No reels yet', style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
+                        ],
+                      ),
+                    ),
+                  )
+                : ProfileReelGrid(reels: reels, onReelTap: (reel) {}),
+            // Saved grid with empty state
+            saved.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.bookmark_border, size: 60, color: Colors.grey[400]),
+                          const SizedBox(height: 12),
+                          Text('No saved posts', style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
+                        ],
+                      ),
+                    ),
+                  )
+                : ProfileSavedGrid(savedPosts: saved, onSavedTap: (post) {}),
           ],
         ),
       ],

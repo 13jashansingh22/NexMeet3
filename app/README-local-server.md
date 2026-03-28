@@ -9,6 +9,32 @@ cd C:\Users\13jas\StudioProjects\NexMeet3\app
 npm start
 ```
 
+## Start Mongo backend (Step 1 foundation)
+
+Use this for scalable API + Socket.io bootstrap.
+
+```powershell
+cd C:\Users\13jas\StudioProjects\NexMeet3\app
+copy .env.example .env
+# Update MONGO_URL and JWT_SECRET in .env
+npm install
+npm run start:mongo
+```
+
+Versioned API check:
+
+```powershell
+curl.exe -s http://localhost:5000/api/v1/status
+```
+
+Step 2 auth checks (Mongo mode):
+
+```powershell
+curl.exe -X POST http://localhost:5000/api/v1/auth/signup -H "Content-Type: application/json" -d "{\"email\":\"demo@nexmeet.com\",\"username\":\"demo_user\",\"password\":\"password123\",\"fullName\":\"Demo User\"}"
+curl.exe -X POST http://localhost:5000/api/v1/auth/login -H "Content-Type: application/json" -d "{\"email\":\"demo@nexmeet.com\",\"password\":\"password123\"}"
+curl.exe -X POST http://localhost:5000/api/v1/auth/forgot-password -H "Content-Type: application/json" -d "{\"email\":\"demo@nexmeet.com\"}"
+```
+
 ## Health check
 
 ```powershell

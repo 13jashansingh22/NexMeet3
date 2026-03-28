@@ -2,4 +2,12 @@
 <resources>
 
     <style name="Theme.NexMeet" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.NexMeet.Splash" parent="Theme.NexMeet">
+        <item name="android:windowBackground">@drawable/splash_gradient_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
 </resources>
+

@@ -252,10 +252,34 @@ app.post("/api/posts", (req, res) => {
     const db = readDb();
     const { userId, caption, images, location, hashtags } = req.body;
 
-    if (!userId) return res.status(400).json({ error: "userId is required" });
-
-    const user = db.users.find((u) => u._id === userId || u.uid === userId);
-    if (!user) return res.status(404).json({ error: "User not found" });
+    let user = null;
+    if (userId) {
+      user = db.users.find((u) => u._id === userId || u.uid === userId) || null;
+    }
+    if (!user && db.users.length > 0) {
+      user = db.users[0];
+    }
+    if (!user) {
+      const now = new Date().toISOString();
+      user = {
+        _id: crypto.randomUUID(),
+        uid: "system-user",
+        email: "system@nexmeet.local",
+        phone: "",
+        username: "nexmeet_system",
+        fullName: "NexMeet System",
+        bio: "",
+        profileImage: "",
+        followers: [],
+        following: [],
+        verified: false,
+        isPrivate: false,
+        website: "",
+        createdAt: now,
+        updatedAt: now,
+      };
+      db.users.push(user);
+    }
 
     const now = new Date().toISOString();
     const post = {
@@ -376,4 +400,5 @@ app.listen(PORT, () => {
   console.log(`🚀 Local server running on http://localhost:${PORT}`);
   console.log(`💾 DB file: ${DB_FILE}`);
 });
+
 

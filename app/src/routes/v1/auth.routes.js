@@ -2,7 +2,7 @@ const crypto = require("crypto");
 const express = require("express");
 const bcrypt = require("bcryptjs");
 
-const User = require("../../../../models/User");
+const User = require("../../../models/User");
 const { signAccessToken } = require("../../../utils/jwt");
 const { requireAuth } = require("../../../middleware/auth");
 const { setOtp, verifyOtp } = require("../../../services/otp-store");
@@ -322,4 +322,5 @@ router.get("/me", requireAuth, async (req, res) => {
 });
 
 module.exports = router;
+
 

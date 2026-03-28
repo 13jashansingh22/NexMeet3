@@ -1,5 +1,40 @@
 {
-  "users": [],
+  "users": [
+    {
+      "_id": "1dd980cf-e81b-4163-bce5-8346864617fc",
+      "uid": "u1",
+      "email": "test1@example.com",
+      "phone": "",
+      "username": "testuser1",
+      "fullName": "Test User",
+      "bio": "",
+      "profileImage": "",
+      "followers": [],
+      "following": [],
+      "verified": false,
+      "isPrivate": false,
+      "website": "",
+      "createdAt": "2026-03-23T08:08:41.246Z",
+      "updatedAt": "2026-03-23T08:08:41.246Z"
+    },
+    {
+      "_id": "b91093c3-6064-422c-ab79-6fe690a61f4b",
+      "uid": "1774253573411",
+      "email": "jashan.tech9194@gmail.com",
+      "phone": "8295886993",
+      "username": "Official_13jass_",
+      "fullName": "Jashanpreet Singh",
+      "bio": "",
+      "profileImage": "",
+      "followers": [],
+      "following": [],
+      "verified": false,
+      "isPrivate": false,
+      "website": "",
+      "createdAt": "2026-03-23T08:12:53.512Z",
+      "updatedAt": "2026-03-23T08:12:53.512Z"
+    }
+  ],
   "posts": [],
   "stories": [],
   "meta": {
@@ -7,4 +42,3 @@
     "note": "Local fallback DB for NexMeet when MongoDB is unavailable"
   }
 }
-
