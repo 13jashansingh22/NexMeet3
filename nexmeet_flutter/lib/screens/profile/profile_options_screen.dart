@@ -23,12 +23,22 @@ class ProfileOptionsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.account_circle),
             title: const Text('Switch Account'),
-            onTap: () {},
+            onTap: () {
+              // TODO: Implement account switching logic
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Account switching coming soon!')),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Logout'),
-            onTap: () {},
+            onTap: () {
+              // TODO: Implement logout logic
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Logout coming soon!')),
+              );
+            },
           ),
         ],
       ),

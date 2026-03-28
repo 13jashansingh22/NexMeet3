@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'post_screen.dart';
+import 'chat_screen.dart';
+import 'chat_list_screen.dart';
 import '../profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -36,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final List<Widget> _pages = [
       const _FeedTab(),
       const PostScreen(),
+      ChatListScreen(),
       const ProfileScreen(),
     ];
 
@@ -69,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.dynamic_feed), label: 'Feed'),
           BottomNavigationBarItem(icon: Icon(Icons.add_box), label: 'Post'),
+          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Chat'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
